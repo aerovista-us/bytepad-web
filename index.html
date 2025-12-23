@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BytePad Ultra — Web Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash-root">
+    <div id="splash-panel">
+      <div id="splash-title">BytePad Ultra+</div>
+      <div id="splash-subtitle">
+        Boards of draggable, resizable, savable notes. Built for messy brilliance, not perfect order.
+      </div>
+
+      <div id="splash-boards"></div>
+
+      <div id="splash-new-row">
+        <input id="splash-new-input" type="text" placeholder="New board name…" />
+        <button id="splash-new-btn">Create</button>
+      </div>
+
+      <div id="splash-hint">
+        Tip: Press <code>N</code> on any board to spawn a new note at your cursor.
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="bytepad-root">
+    <div id="bytepad-topbar">
+      <div id="bytepad-title">BytePad Ultra+</div>
+      <input type="text" id="search-input" placeholder="Search notes..." style="padding: 4px 6px; border-radius: 4px; border: 1px solid rgba(0, 255, 255, 0.4); background: rgba(3, 8, 15, 0.9); color: #e0e0e0; font-size: 0.8rem; margin-left: 8px;" />
+      <select id="board-select"></select>
+      <button id="new-board-btn">New Board</button>
+      <button id="settings-toggle-btn">Settings</button>
+    </div>
+
+    <div id="bytepad-main">
+      <div id="sticky-notes-container"></div>
+
+      <div id="settings-overlay"></div>
+      <aside id="settings-panel">
+        <div id="settings-header">
+          <span>Settings</span>
+          <button id="settings-close-btn">✕</button>
+        </div>
+
+        <div class="settings-section-title">Theme</div>
+        <div class="settings-row">
+          <label for="default-theme-select">Default note theme</label>
+          <select id="default-theme-select"></select>
+        </div>
+
+        <div class="settings-section-title">Board Actions</div>
+        <div class="settings-row">
+          <button id="manual-save-btn">Save now</button>
+          <button id="clear-all-btn">Clear notes</button>
+        </div>
+        <div class="settings-row">
+          <button id="export-board-btn">Export board</button>
+          <button id="import-board-btn">Import board</button>
+        </div>
+        <div class="settings-row">
+          <button id="export-all-btn">Export all</button>
+        </div>
+
+        <div class="settings-section-title">Storage</div>
+        <div class="settings-row">
+          <span>Location</span>
+        </div>
+        <div id="save-location-display">(Browser storage)</div>
+
+        <div class="settings-section-title">Window</div>
+        <div class="settings-row">
+          <label for="window-bg-color">Background</label>
+          <input id="window-bg-color" type="color" value="#050a12" />
+        </div>
+        <div class="settings-row">
+          <label for="window-transparency">Glow</label>
+          <input id="window-transparency" type="range" min="0" max="100" value="20" />
+          <span id="transparency-value">20%</span>
+        </div>
+        <div class="settings-row">
+          <button id="reset-window-bg">Reset BG</button>
+        </div>
+
+        <div id="settings-footer">
+          <div>Keyboard: <code>N</code> = new note</div>
+          <div><code>Ctrl+Z</code> = undo, <code>Ctrl+Y</code> = redo</div>
+          <div>Everything is autosaved to this browser.</div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="bytepad-footer">
+      <div id="status-message-display" class="setting-value-display">Idle</div>
+    </div>
+  </div>
+
+  <!-- Main application entry point -->
+  <script type="module" src="core/app.js"></script>
+</body>
+</html>
+
